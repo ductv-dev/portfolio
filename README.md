@@ -18,7 +18,7 @@ This portfolio showcases my projects, technical skills, and development experien
 * Shadcn/UI
 * Framer Motion
 * Magic UI
-* Vercel (Deployment)
+* Cloudflare Pages (Deployment)
 
 ---
 
@@ -29,7 +29,7 @@ This portfolio showcases my projects, technical skills, and development experien
 * Blog system for sharing development knowledge
 * Smooth animations using Framer Motion
 * Easy configuration using a single config file
-* Optimized for performance and deployment on Vercel
+* Exported as static HTML and served from Cloudflare Pages
 
 ---
 
@@ -94,11 +94,22 @@ src/data/resume.tsx
 
 # Deployment
 
-This project is deployed using **Vercel**.
+The site is exported as static HTML (`output: "export"`) and deployed on **Cloudflare Pages**, connected to this GitHub repository.
 
-You can deploy your own version instantly:
+| Setting | Value |
+| --- | --- |
+| Framework preset | None |
+| Build command | `pnpm build` |
+| Build output directory | `out` |
+| Environment variables | `NODE_VERSION=24`, `PNPM_VERSION=11.25.0` |
 
-[Deploy with Vercel](https://vercel.com/new)
+`public/_redirects` and `public/_headers` are copied into `out/` and read by Cloudflare Pages.
+
+To check the static build locally:
+
+```bash
+pnpm build && npx wrangler pages dev out
+```
 
 ---
 

@@ -1,10 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  async redirects() {
-    return [{ source: "/projects", destination: "/#projects", permanent: false }];
-  },
+  // Xuất HTML tĩnh ra thư mục out/ để deploy lên Cloudflare Pages.
+  // Redirect /projects nằm ở public/_redirects vì bản tĩnh không chạy redirects().
+  output: "export",
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",

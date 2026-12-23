@@ -1,0 +1,3 @@
+# Bản tĩnh xuất file ảnh OG không có đuôi .png, nên khai báo kiểu file cho Cloudflare Pages
+/opengraph-image
+  Content-Type: image/png
