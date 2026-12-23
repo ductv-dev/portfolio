@@ -1,10 +1,16 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "Trần Viết Đức | Fullstack Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OGImage() {
+export default async function OGImage() {
+  // Đọc ảnh từ public/ lúc build, không tải từ site đang chạy
+  // (máy build của Cloudflare có thể bị chặn hoặc site đang chuyển domain).
+  const avatar = await readFile(join(process.cwd(), "public/avatar.jpg"));
+  const avatarSrc = `data:image/jpeg;base64,${avatar.toString("base64")}`;
   const techs = ["Next.js", "NestJS", "Docker", "Redis", "TypeScript"];
 
   return new ImageResponse(
@@ -139,7 +145,7 @@ export default function OGImage() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="https://ductv.dev/avatar.jpg"
+            src={avatarSrc}
             alt="Trần Viết Đức"
             style={{
               width: "100%",
