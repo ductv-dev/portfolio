@@ -18,7 +18,7 @@ This portfolio showcases my projects, technical skills, and development experien
 * Shadcn/UI
 * Framer Motion
 * Magic UI
-* Cloudflare Pages (Deployment)
+* Cloudflare Workers (Deployment)
 
 ---
 
@@ -29,7 +29,7 @@ This portfolio showcases my projects, technical skills, and development experien
 * Blog system for sharing development knowledge
 * Smooth animations using Framer Motion
 * Easy configuration using a single config file
-* Exported as static HTML and served from Cloudflare Pages
+* Exported as static HTML and served from Cloudflare Workers
 
 ---
 
@@ -94,21 +94,20 @@ src/data/resume.tsx
 
 # Deployment
 
-The site is exported as static HTML (`output: "export"`) and deployed on **Cloudflare Pages**, connected to this GitHub repository.
+The site is exported as static HTML (`output: "export"`) and deployed on **Cloudflare Workers** as static assets, with Workers Builds connected to this GitHub repository. `wrangler.jsonc` tells Wrangler to upload the `out/` folder.
 
 | Setting | Value |
 | --- | --- |
-| Framework preset | None |
 | Build command | `pnpm build` |
-| Build output directory | `out` |
-| Environment variables | `NODE_VERSION=24`, `PNPM_VERSION=11.25.0` |
+| Deploy command | `npx wrangler deploy` |
+| Build variables | `NODE_VERSION=24`, `PNPM_VERSION=11.25.0` |
 
-`public/_redirects` and `public/_headers` are copied into `out/` and read by Cloudflare Pages.
+The Worker name on Cloudflare must match `name` in `wrangler.jsonc`. `public/_redirects` and `public/_headers` are copied into `out/` and read by Cloudflare.
 
 To check the static build locally:
 
 ```bash
-pnpm build && npx wrangler pages dev out
+pnpm build && npx wrangler dev
 ```
 
 ---

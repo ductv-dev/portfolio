@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers chỉ phục vụ file tĩnh: `pnpm build` xuất HTML ra out/.
+  // "name" phải trùng tên Worker đã tạo trên Cloudflare.
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
