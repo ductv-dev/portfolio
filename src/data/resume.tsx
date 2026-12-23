@@ -168,6 +168,75 @@ export const DATA = {
   ],
   projects: [
     {
+      title: "MeStay - Property Management System for Homestays",
+      href: "https://mestay.io.vn",
+      dates: "Dec 2026 - Present",
+      active: true,
+      description:
+        "A multi-tenant property management system (PMS) for homestay and serviced-apartment owners, in production for an operator in Da Nang with 10 buildings and about 80 rooms. One room calendar holds nightly bookings from Airbnb, Booking.com and Agoda and monthly leases. A PostgreSQL exclusion constraint makes double booking impossible at the database level. It also handles monthly billing, deposits, partial payments, multilingual invoices, guest records with visa reminders, revenue reports, per-building access control and an audit log. It is a mobile-first PWA for front-desk staff, with an Astro landing page.",
+      technologies: [
+        "NestJS",
+        "Drizzle ORM",
+        "PostgreSQL",
+        "React",
+        "TanStack Query",
+        "Zod",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Astro",
+        "Turborepo",
+        "Railway",
+        "Cloudflare",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://mestay.io.vn",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Source",
+          href: "https://github.com/ductv-dev/mestay",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/mestay.png",
+      video: "",
+    },
+    {
+      title: "TikDown - TikTok Video Downloader (No Watermark)",
+      href: "https://tikdown-weld-zeta.vercel.app",
+      dates: "Nov 2026",
+      active: true,
+      description:
+        "A mobile-first web app that downloads TikTok videos without the watermark, in original quality. The NestJS API resolves links (including vm./vt. short links) with yt-dlp and streams the MP4 straight to the browser without saving it to disk. It caches results for 10 minutes and offers both HEVC 1080p and an H.264 version that plays on any device. It is a pnpm monorepo with shared API types, a React + Vite frontend on Vercel and a Dockerized backend on Render.",
+      technologies: [
+        "NestJS",
+        "React",
+        "Vite",
+        "TypeScript",
+        "Tailwind CSS",
+        "yt-dlp",
+        "Docker",
+        "Vercel",
+        "Render",
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://tikdown-weld-zeta.vercel.app",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Source",
+          href: "https://github.com/ductv-dev/tikdown",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/tikdown.png",
+      video: "",
+    },
+    {
       title: "NamiPOS - Restaurant Point-of-Sale System",
       href: undefined,
       dates: "Jun 2026 - Present",
