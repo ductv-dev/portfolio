@@ -5,56 +5,45 @@ import { Nodejs } from "@/components/ui/svgs/nodejs";
 import { Postgresql } from "@/components/ui/svgs/postgresql";
 import { ReactLight } from "@/components/ui/svgs/reactLight";
 import { Typescript } from "@/components/ui/svgs/typescript";
-import { HomeIcon } from "lucide-react";
 
 export const DATA = {
   name: "Trần Viết Đức",
   initials: "TVĐ",
   url: "https://ductv.dev",
-  hook: "Hire me. I build great products with Claude.",
+  role: "Software Engineer",
+  location: "Da Nang, Vietnam",
+  hook: "I engineer web products, from landing page to SaaS.",
   description:
-    "AI-native Fullstack Developer. I pair my engineering fundamentals with Claude to ship scalable systems and pixel-perfect apps — faster, without cutting corners.",
+    "I design the data model, build the API and craft the interface, then deploy it and keep it running. One engineer for the whole product.",
   summary:
-    "IT graduate from Duy Tan University. I build web apps with Next.js and NestJS and mobile apps with React Native, with hands-on experience in microservices, Docker, Redis and RabbitMQ. I care about clear system design and turning Figma designs into clean, maintainable code.",
+    "I'm a software engineer with an IT degree from Duy Tan University. Most of my work is web: landing pages, internal tools and multi-tenant SaaS built with Next.js, React and NestJS. I start from the business rule, model it properly in the database, and keep the interface simple for the people who use it every day.",
   avatarUrl: "/avatar.jpg",
-  ai: {
-    intro:
-      "AI doesn't replace engineering judgment — it multiplies it. I use Claude as a pair-programming teammate across the whole lifecycle, while I stay accountable for the architecture and every line that ships.",
-    workflow: [
-      {
-        step: "01",
-        title: "Plan before code",
-        description:
-          "Explore unfamiliar codebases with Claude Code, draft implementation plans and weigh trade-offs before writing a single line.",
-      },
-      {
-        step: "02",
-        title: "Ship faster",
-        description:
-          "Delegate scaffolding, boilerplate, migrations and refactors so my time goes into system design and product decisions.",
-      },
-      {
-        step: "03",
-        title: "Review & test",
-        description:
-          "AI-assisted code review, edge-case hunting and test generation before every PR — then I verify everything myself.",
-      },
-      {
-        step: "04",
-        title: "Document & learn",
-        description:
-          "Ramp up on new libraries in hours, not days, and keep READMEs, API docs and PR descriptions clear for the whole team.",
-      },
-    ],
-    tools: [
-      "Claude Code",
-      "Claude API",
-      "MCP",
-      "Prompt Engineering",
-      "Agentic Workflows",
-      "Gemini API",
-    ],
-  },
+  services: [
+    {
+      id: "landing",
+      title: "Landing pages",
+      description:
+        "Fast, search-friendly pages that explain a product clearly and turn visitors into enquiries. Built as static HTML and served from the edge.",
+      stack: ["Astro", "Next.js", "Tailwind CSS", "Cloudflare"],
+      example: "Seen in: the MeStay landing page",
+    },
+    {
+      id: "webapp",
+      title: "Web applications",
+      description:
+        "Dashboards, booking tools and point-of-sale systems with typed APIs, real-time updates and interfaces that hold up through a full working day.",
+      stack: ["React", "NestJS", "PostgreSQL", "Socket.IO"],
+      example: "Seen in: NamiPOS",
+    },
+    {
+      id: "saas",
+      title: "SaaS platforms",
+      description:
+        "Multi-tenant systems with access control, billing and audit logs. Slow work moves to a queue, and the database enforces the rules that must never break.",
+      stack: ["NestJS", "PostgreSQL", "Redis", "RabbitMQ", "Docker"],
+      example: "Seen in: MeStay, with queues and caching in Uni Crypto",
+    },
+  ],
   skills: [
     {
       group: "Frontend",
@@ -62,6 +51,7 @@ export const DATA = {
         { name: "TypeScript", icon: Typescript },
         { name: "React.js", icon: ReactLight },
         { name: "Next.js", icon: NextjsIconDark },
+        { name: "Astro" },
         { name: "React Native", icon: ReactLight },
         { name: "TanStack Query" },
         { name: "Tailwind CSS" },
@@ -76,22 +66,29 @@ export const DATA = {
         { name: "PostgreSQL", icon: Postgresql },
         { name: "MySQL" },
         { name: "Prisma ORM" },
+        { name: "Drizzle ORM" },
         { name: "Redis" },
         { name: "RabbitMQ" },
         { name: "Socket.IO" },
       ],
     },
     {
-      group: "Infra & Architecture",
+      group: "Architecture and delivery",
       items: [
         { name: "Docker", icon: Docker },
         { name: "Microservices" },
         { name: "System Design" },
+        { name: "Turborepo" },
+        { name: "Cloudflare" },
       ],
     },
   ],
   navbar: [
-    { href: "/", icon: HomeIcon, label: "Home" },
+    { href: "#services", label: "Services" },
+    { href: "#projects", label: "Projects" },
+    { href: "#work", label: "Experience" },
+    { href: "#skills", label: "Stack" },
+    { href: "#contact", label: "Contact" },
   ],
   contact: {
     email: "ductvdev@gmail.com",
@@ -100,13 +97,11 @@ export const DATA = {
         name: "GitHub",
         url: "https://github.com/ductv-dev",
         icon: Icons.github,
-        navbar: true,
       },
       Email: {
         name: "Send Email",
         url: "mailto:ductvdev@gmail.com?subject=Hello%20from%20Portfolio",
         icon: Icons.email,
-        navbar: true,
       },
     },
   },
@@ -131,7 +126,7 @@ export const DATA = {
       company: "The Black Ants",
       href: "https://theblackants.com/",
       badges: [],
-          title: "Fullstack Developer",
+      title: "Fullstack Developer",
       logoUrl: "/the-black-ants.png",
       start: "April 2026",
       end: "June 2026",
@@ -168,12 +163,18 @@ export const DATA = {
   ],
   projects: [
     {
-      title: "MeStay - Property Management System for Homestays",
+      title: "MeStay",
+      tagline: "Property management SaaS for homestays",
       href: "https://mestay.io.vn",
       dates: "Dec 2026 - Present",
       active: true,
       description:
-        "A multi-tenant property management system (PMS) for homestay and serviced-apartment owners, in production for an operator in Da Nang with 10 buildings and about 80 rooms. One room calendar holds nightly bookings from Airbnb, Booking.com and Agoda and monthly leases. A PostgreSQL exclusion constraint makes double booking impossible at the database level. It also handles monthly billing, deposits, partial payments, multilingual invoices, guest records with visa reminders, revenue reports, per-building access control and an audit log. It is a mobile-first PWA for front-desk staff, with an Astro landing page.",
+        "A multi-tenant SaaS for homestay and serviced-apartment owners, in production for an operator in Da Nang with 10 buildings and about 80 rooms. One room calendar holds nightly bookings from Airbnb, Booking.com and Agoda alongside monthly leases.",
+      highlights: [
+        "A PostgreSQL exclusion constraint makes double booking impossible at the database level.",
+        "Monthly billing, deposits, partial payments and multilingual invoices.",
+        "Per-building access control, audit log and revenue reports in a mobile-first PWA.",
+      ],
       technologies: [
         "NestJS",
         "Drizzle ORM",
@@ -204,12 +205,13 @@ export const DATA = {
       video: "",
     },
     {
-      title: "TikDown - TikTok Video Downloader (No Watermark)",
+      title: "TikDown",
+      tagline: "TikTok video downloader",
       href: "https://tikdown-weld-zeta.vercel.app",
       dates: "Nov 2026",
       active: true,
       description:
-        "A mobile-first web app that downloads TikTok videos without the watermark, in original quality. The NestJS API resolves links (including vm./vt. short links) with yt-dlp and streams the MP4 straight to the browser without saving it to disk. It caches results for 10 minutes and offers both HEVC 1080p and an H.264 version that plays on any device. It is a pnpm monorepo with shared API types, a React + Vite frontend on Vercel and a Dockerized backend on Render.",
+        "A mobile-first web app that saves TikTok videos in original quality without the watermark. The NestJS API resolves links with yt-dlp and streams the MP4 straight to the browser, with nothing written to disk.",
       technologies: [
         "NestJS",
         "React",
@@ -237,12 +239,13 @@ export const DATA = {
       video: "",
     },
     {
-      title: "NamiPOS - Restaurant Point-of-Sale System",
+      title: "NamiPOS",
+      tagline: "Restaurant point-of-sale system",
       href: undefined,
       dates: "Jun 2026 - Present",
       active: true,
       description:
-        "A production POS system for a client in Japan, built by a 3-person team (team lead, designer and me as developer) in a Turborepo monorepo. I develop features across the NestJS + Prisma API and the React (Vite) apps for the manager dashboard, cashier register, handheld ordering and customer QR ordering: menus, tables, reservations, coupons and sales reports, with Socket.IO real-time updates, i18n and an OpenAPI-generated shared client.",
+        "A production POS for a client in Japan, built by a team of three with me as the developer. It covers the manager dashboard, cashier register, handheld ordering and customer QR ordering, all kept in sync in real time.",
       technologies: [
         "NestJS",
         "Prisma",
@@ -267,12 +270,13 @@ export const DATA = {
         "https://res.cloudinary.com/diu7vuhpk/video/upload/v1793159110/nami_tkzinx.mp4",
     },
     {
-      title: "Uni Crypto - Token Trading Exchange",
+      title: "Uni Crypto",
+      tagline: "Token trading exchange",
       href: "https://github.com/ductv-dev/uni_crypto-monorepo",
       dates: "Apr 2026 - May 2026",
       active: true,
       description:
-        "A full-stack cryptocurrency trading platform: Next.js client, Next.js admin dashboard and NestJS backend in one pnpm + Turbo monorepo with shared Zod schemas. An event-driven matching engine per trading pair uses RabbitMQ and the Outbox pattern for order processing, with Redis pub/sub and Socket.IO for real-time trade updates.",
+        "A trading platform with an event-driven matching engine for each pair. RabbitMQ and the Outbox pattern process orders reliably, while Redis pub/sub and Socket.IO push live trade updates.",
       technologies: [
         "NestJS",
         "Microservices",
@@ -296,12 +300,13 @@ export const DATA = {
       video: "",
     },
     {
-      title: "TunerVN - Cross-Platform Mobile App",
+      title: "TunerVN",
+      tagline: "Cross-platform music app",
       href: "https://res.cloudinary.com/diu7vuhpk/video/upload/v1767470222/ScreenRecording_02-27-2026_17-18-44_1_ano2b3.mp4",
       dates: "Nov 2025 - Present",
       active: true,
       description:
-        "A cross-platform mobile app built with Expo and React Native, turning Figma designs into a pixel-perfect UI for iOS and Android. Uses Jotai for state management and mock JSON data in place of an API.",
+        "An Expo and React Native app that turns Figma designs into a pixel-perfect interface for iOS and Android. State runs on Jotai, with mock JSON data in place of an API.",
       technologies: [
         "React Native",
         "Expo",
@@ -321,12 +326,13 @@ export const DATA = {
       video: "",
     },
     {
-      title: "Interactive Wedding Invitation",
+      title: "Wedding Invitation",
+      tagline: "Interactive event landing page",
       href: "https://nanhvduc.ductv.dev/",
       dates: "Oct 2025 - Nov 2025",
       active: true,
       description:
-        "A personalized digital wedding invitation that maps guest names from a JSON dataset, with Framer Motion entrance animations and a background audio player.",
+        "A personalised invitation that greets each guest by name, with entrance animations in Framer Motion and a background audio player.",
       technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
       links: [
         {
@@ -340,9 +346,9 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "",
-      video:
-        "https://res.cloudinary.com/diu7vuhpk/video/upload/v1767468386/demo-iv_uydubr.mov",
+      image:
+        "https://res.cloudinary.com/diu7vuhpk/video/upload/so_3,w_1200/c_crop,w_1200,h_632,x_0,y_96/v1767468386/demo-iv_uydubr.jpg",
+      video: "",
     },
   ],
 } as const;

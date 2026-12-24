@@ -1,59 +1,40 @@
-import BlurFade from "@/components/magicui/blur-fade";
 import { ProjectCard } from "@/components/project-card";
+import { Reveal } from "@/components/reveal";
 import { DATA } from "@/data/resume";
 
-const BLUR_FADE_DELAY = 0.04;
-
 export default function ProjectsSection() {
-    return (
-        <section id="projects">
-            <div className="flex min-h-0 flex-col gap-y-8">
-                <div className="flex flex-col gap-y-4 items-center justify-center">
-                    <div className="flex items-center w-full">
-                        <div
-                            className="flex-1 h-px bg-gradient-to-r from-transparent from-5% via-border via-95% to-transparent"
+  const [featured, ...rest] = DATA.projects;
 
-                        />
-                        <div className="border bg-primary z-10 px-4 py-1">
-                            <span className="text-primary-foreground text-xs font-mono font-medium uppercase tracking-widest">My Projects</span>
-                        </div>
-                        <div
-                            className="flex-1 h-px bg-gradient-to-l from-transparent from-5% via-border via-95% to-transparent"
-
-                        />
-                    </div>
-                    <div className="flex flex-col gap-y-3 items-center justify-center">
-                        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Check out my latest work</h2>
-                        <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
-                            I&apos;ve worked on a variety of projects, from simple
-                            websites to complex web applications. Here are a few of my
-                            favorites.
-                        </p>
-                    </div>
-                </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto auto-rows-fr">
-                    {DATA.projects.map((project, id) => (
-                        <BlurFade
-                            key={project.title}
-                            delay={BLUR_FADE_DELAY * 12 + id * 0.05}
-                            className="h-full"
-                        >
-                            <ProjectCard
-                                href={project.href}
-                                key={project.title}
-                                title={project.title}
-                                description={project.description}
-                                dates={project.dates}
-                                tags={project.technologies}
-                                image={project.image}
-                                video={project.video}
-                                links={project.links}
-                            />
-                        </BlurFade>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+  return (
+    <section id="projects" className="scroll-mt-16 border-t py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <Reveal className="max-w-2xl">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">Selected projects</h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            Products I designed, built or helped ship, some of them in daily use by real businesses.
+          </p>
+        </Reveal>
+        <Reveal className="mt-12">
+          <ProjectCard project={featured} featured />
+        </Reveal>
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
+          {rest.map((project, index) => (
+            <Reveal
+              key={project.title}
+              delay={(index % 2) * 0.08}
+              // An odd last card would leave a hole in the grid
+              className={
+                rest.length % 2 === 1 && index === rest.length - 1 ? "md:col-span-2" : undefined
+              }
+            >
+              <ProjectCard
+                project={project}
+                featured={rest.length % 2 === 1 && index === rest.length - 1}
+              />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
-

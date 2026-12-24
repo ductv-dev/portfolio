@@ -1,96 +1,95 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
-import { useState } from "react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+
+import { Reveal } from "@/components/reveal";
 import { DATA } from "@/data/resume";
-import { ChevronDown, ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { motion, useScroll, useSpring } from "motion/react";
+import { useRef } from "react";
 
-function LogoImage({ src, alt }: { src: string; alt: string }) {
-  const [imageError, setImageError] = useState(false);
-
-  if (!src || imageError) {
-    return (
-      <div className="size-8 md:size-10 p-1 border shadow ring-2 ring-border bg-muted flex-none flex items-center justify-center text-xs md:text-sm font-semibold text-muted-foreground">
-        {alt.trim().charAt(0).toUpperCase()}
-      </div>
-    );
-  }
-
+function CompanyLogo({ src, name }: { src: string; name: string }) {
   return (
-    <img
-      src={src}
-      alt={alt}
-      className="size-8 md:size-10 p-1 border shadow ring-2 ring-border overflow-hidden object-contain flex-none"
-      onError={() => setImageError(true)}
-    />
+    <div className="absolute left-0 top-0 flex size-12 items-center justify-center overflow-hidden border bg-white p-1.5 text-lg font-bold text-[#0c1512]">
+      {src ? <img src={src} alt="" className="size-full object-contain" /> : name.charAt(0)}
+    </div>
   );
 }
 
 export default function WorkSection() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 70%", "end 60%"],
+  });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
+
   return (
-    <Accordion
-      type="multiple"
-      className="w-full grid gap-6"
-    >
-      {DATA.work.map((work) => (
-        <AccordionItem
-          key={work.company}
-          value={work.company}
-          className="w-full border-b-0 grid gap-2"
-        >
-          <AccordionTrigger className="hover:no-underline p-0 cursor-pointer transition-colors group [&>svg]:hidden">
-            <div className="flex items-center gap-x-3 justify-between w-full text-left">
-              <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                <LogoImage src={work.logoUrl} alt={work.company} />
-                <div className="flex-1 min-w-0 gap-0.5 flex flex-col">
-                  <div className="font-semibold leading-none flex items-center gap-2">
-                    {work.company}
-                    <span className="relative inline-flex items-center w-3.5 h-3.5">
-                      <ChevronRight
-                        className={cn(
-                          "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-300 ease-out",
-                          "translate-x-0 opacity-0",
-                          "group-hover:translate-x-1 group-hover:opacity-100",
-                          "group-data-[state=open]:opacity-0 group-data-[state=open]:translate-x-0"
-                        )}
-                      />
-                      <ChevronDown
-                        className={cn(
-                          "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-200",
-                          "opacity-0 rotate-0",
-                          "group-data-[state=open]:opacity-100 group-data-[state=open]:rotate-180"
-                        )}
-                      />
-                    </span>
-                  </div>
-                  <div className="font-sans text-sm text-muted-foreground">
-                    {work.title}
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
-                <span>
-                  {work.start} - {work.end ?? "Present"}
-                </span>
-              </div>
-            </div>
-          </AccordionTrigger>
-          <AccordionContent className="p-0 ml-11 md:ml-[3.25rem] text-xs sm:text-sm text-muted-foreground">
-            <ul className="list-disc space-y-1 pl-4">
-              {work.highlights.map((highlight) => (
-                <li key={highlight}>{highlight}</li>
-              ))}
-            </ul>
-          </AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
+    <section id="work" className="scroll-mt-16 border-t py-20 sm:py-28">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_2fr]">
+        <Reveal>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-5xl lg:sticky lg:top-28">
+            Experience
+          </h2>
+        </Reveal>
+        <div ref={ref} className="relative">
+          <div className="absolute bottom-0 left-[23px] top-0 w-0.5 bg-border" aria-hidden />
+          <motion.div
+            className="absolute bottom-0 left-[23px] top-0 w-0.5 origin-top bg-primary"
+            style={{ scaleY }}
+            aria-hidden
+          />
+          <ol className="space-y-12">
+            {DATA.work.map((work) => (
+              <li key={work.company}>
+                <Reveal className="relative pl-[4.5rem]">
+                  <CompanyLogo src={work.logoUrl} name={work.company} />
+                  <h3 className="text-xl font-bold">
+                    {work.href ? (
+                      <a
+                        href={work.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline-offset-4 hover:underline"
+                      >
+                        {work.company}
+                      </a>
+                    ) : (
+                      work.company
+                    )}
+                  </h3>
+                  <p className="mt-1 text-muted-foreground">
+                    {work.title}, {work.start} to {work.end ?? "present"}
+                  </p>
+                  <ul className="mt-4 list-disc space-y-2 pl-4 leading-relaxed marker:text-accent-foreground">
+                    {work.highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                </Reveal>
+              </li>
+            ))}
+            {DATA.education.map((education) => (
+              <li key={education.school}>
+                <Reveal className="relative pl-[4.5rem]">
+                  <CompanyLogo src={education.logoUrl} name={education.school} />
+                  <h3 className="text-xl font-bold">
+                    <a
+                      href={education.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {education.school}
+                    </a>
+                  </h3>
+                  <p className="mt-1 text-muted-foreground">
+                    {education.degree}, {education.start} to {education.end}
+                  </p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
   );
 }
-

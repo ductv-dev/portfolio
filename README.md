@@ -1,7 +1,7 @@
 
 # DucTV Portfolio
 
-Personal developer portfolio website built with **Next.js**, **Shadcn/UI**, and **Magic UI**.
+Personal developer portfolio website built with **Next.js**, **Tailwind CSS** and **Motion**.
 
 🌐 Live Website: **https://ductv.dev**
 
@@ -27,7 +27,7 @@ This portfolio showcases my projects, technical skills, and development experien
 * Modern developer portfolio
 * Responsive design (desktop, tablet, mobile)
 * Blog system for sharing development knowledge
-* Smooth animations using Framer Motion
+* Interactive canvas, architecture diagram and scroll animations (with reduced-motion support)
 * Easy configuration using a single config file
 * Exported as static HTML and served from Cloudflare Workers
 

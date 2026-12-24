@@ -1,166 +1,119 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { Badge } from "@/components/ui/badge";
+import { SpotlightCard } from "@/components/spotlight-card";
+import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
-import { useState } from "react";
-import Markdown from "react-markdown";
+import { useInView, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
 
-function ProjectImage({ src, alt }: { src: string; alt: string }) {
-  const [imageError, setImageError] = useState(false);
+type Project = (typeof DATA.projects)[number];
 
-  if (!src || imageError) {
-    return <div className="w-full h-48 bg-muted" />;
-  }
+/** Screenshot, or a muted video that loads and plays only while on screen. */
+function ProjectMedia({ project, className }: { project: Project; className?: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const inView = useInView(ref, { amount: 0.4 });
+  const reduceMotion = useReducedMotion();
 
-  return (
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (inView && !reduceMotion) video.play().catch(() => {});
+    else video.pause();
+  }, [inView, reduceMotion]);
+
+  const mediaClass = cn(
+    "size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]",
+    className,
+  );
+
+  return project.video ? (
+    <video
+      ref={ref}
+      src={project.video}
+      poster={project.image}
+      preload="none"
+      loop
+      muted
+      playsInline
+      aria-label={`${project.title} demo`}
+      className={mediaClass}
+    />
+  ) : (
     <img
-      src={src}
-      alt={alt}
-      className="w-full h-48 object-cover"
-      onError={() => setImageError(true)}
+      src={project.image}
+      alt={`${project.title} screenshot`}
+      loading="lazy"
+      className={mediaClass}
     />
   );
 }
 
-function ProjectMedia({
-  title,
-  image,
-  video,
-}: {
-  title: string;
-  image?: string;
-  video?: string;
-}) {
-  if (video) {
-    return (
-      <video
-        src={video}
-        poster={image || undefined}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="w-full h-48 object-cover"
-      />
-    );
-  }
-
-  return image ? (
-    <ProjectImage src={image} alt={title} />
-  ) : (
-    <div className="w-full h-48 bg-muted" />
-  );
-}
-
-interface Props {
-  title: string;
-  href?: string;
-  description: string;
-  dates: string;
-  tags: readonly string[];
-  link?: string;
-  image?: string;
-  video?: string;
-  links?: readonly {
-    icon: React.ReactNode;
-    type: string;
-    href: string;
-  }[];
-  className?: string;
-}
-
 export function ProjectCard({
-  title,
-  href,
-  description,
-  dates,
-  tags,
-  link,
-  image,
-  video,
-  links,
-  className,
-}: Props) {
+  project,
+  featured = false,
+}: {
+  project: Project;
+  featured?: boolean;
+}) {
   return (
-    <div
-      className={cn(
-        "flex flex-col h-full border border-border bg-card overflow-hidden transition-all duration-200 hover:border-primary hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal",
-        className
-      )}
+    <SpotlightCard
+      tilt={featured ? 4 : 0}
+      className={cn("flex flex-col", featured && "lg:grid lg:grid-cols-[1fr_1.25fr]")}
     >
-      <div className="relative shrink-0">
-        {href ? (
-          <Link
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block"
-          >
-            <ProjectMedia title={title} image={image} video={video} />
-          </Link>
-        ) : (
-          <ProjectMedia title={title} image={image} video={video} />
+      <div
+        className={cn(
+          "overflow-hidden border-b bg-muted",
+          featured
+            ? "aspect-[9/5] lg:order-2 lg:flex lg:aspect-auto lg:items-center lg:border-b-0 lg:border-l lg:bg-accent lg:p-8"
+            : "aspect-[16/9]",
         )}
-        {links && links.length > 0 && (
-          <div className="absolute top-2 right-2 flex flex-wrap gap-2">
-            {links.map((link, idx) => (
-              <Link
+      >
+        <ProjectMedia project={project} className={featured ? "lg:h-auto" : undefined} />
+      </div>
+      <div className={cn("flex flex-1 flex-col p-6", featured && "sm:p-9")}>
+        <h3 className={cn("font-bold tracking-tight", featured ? "text-3xl sm:text-4xl" : "text-2xl")}>
+          {project.title}
+        </h3>
+        <p className="mt-1 font-medium text-accent-foreground">{project.tagline}</p>
+        <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
+          {project.description}
+        </p>
+        {"highlights" in project && (
+          <ul className="mt-5 space-y-3">
+            {project.highlights.map((highlight) => (
+              <li key={highlight} className="flex gap-3 leading-relaxed">
+                <span
+                  className="mt-[0.4em] h-3.5 w-1.5 shrink-0 rotate-[26deg] rounded-full bg-pill"
+                  aria-hidden
+                />
+                {highlight}
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="mt-auto pt-6">
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {project.technologies.join(", ")}
+          </p>
+          <div className="relative z-10 mt-5 flex flex-wrap items-center gap-2">
+            {project.links.map((link) => (
+              <a
+                key={link.type}
                 href={link.href}
-                key={idx}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
+                aria-label={`${project.title}: ${link.type}`}
+                className="inline-flex h-10 items-center gap-2 border border-input bg-background px-4 text-sm font-semibold transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
               >
-                <Badge
-                  className="flex items-center gap-1.5 text-xs font-mono border-foreground bg-primary text-primary-foreground hover:bg-primary/90"
-                  variant="default"
-                >
-                  {link.icon}
-                  {link.type}
-                </Badge>
-              </Link>
+                {link.icon}
+                {link.type}
+              </a>
             ))}
+            <span className="ml-auto text-sm text-muted-foreground">{project.dates}</span>
           </div>
-        )}
-      </div>
-      <div className="p-6 flex flex-col gap-3 flex-1">
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex flex-col gap-1">
-            <h3 className="font-semibold">{title}</h3>
-            <time className="text-xs text-muted-foreground">{dates}</time>
-          </div>
-          {href && (
-            <Link
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              aria-label={`Open ${title}`}
-            >
-              <ArrowUpRight className="h-4 w-4" aria-hidden />
-            </Link>
-          )}
         </div>
-        <div className="text-xs flex-1 prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-          <Markdown>{description}</Markdown>
-        </div>
-        {tags && tags.length > 0 && (
-          <div className="flex flex-wrap gap-1 mt-auto">
-            {tags.map((tag) => (
-              <Badge
-                key={tag}
-                className="text-[11px] font-mono font-medium border border-border h-6 w-fit px-2"
-                variant="outline"
-              >
-                {tag}
-              </Badge>
-            ))}
-          </div>
-        )}
       </div>
-    </div>
+    </SpotlightCard>
   );
 }

@@ -1,9 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <style>
-    path { fill: #000000; }
-    @media (prefers-color-scheme: dark) {
-      path { fill: #ffffff; }
-    }
-  </style>
-  <path fill-rule="evenodd" d="M0 0h100v100H0zM100 100h100v100H100zM0 200h100v100h100v100H0zM200 0a200 200 0 0 1 0 400V300a100 100 0 0 0 0-200z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="22" fill="#0c1512"/>
+  <g transform="translate(50 50) scale(1.12) translate(-51 -50)">
+    <path fill="#b8f34a" d="M34 24H50A26 26 0 0 1 50 76H34A8 8 0 0 1 26 68V32A8 8 0 0 1 34 24Z"/>
+    <path stroke="#0c1512" stroke-width="11" stroke-linecap="round" d="M44 60 54 40"/>
+  </g>
 </svg>

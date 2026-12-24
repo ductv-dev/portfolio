@@ -21,9 +21,9 @@ const config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)", ...fontFamily.sans],
-        mono: ["var(--font-mono)", ...fontFamily.mono],
       },
       colors: {
+        pill: "hsl(var(--pill) / <alpha-value>)",
         border: "hsl(var(--border) / <alpha-value>)",
         input: "hsl(var(--input) / <alpha-value>)",
         ring: "hsl(var(--ring) / <alpha-value>)",
@@ -63,14 +63,6 @@ const config = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
-      boxShadow: {
-        brutal: "4px 4px 0 0 hsl(var(--primary))",
-        "brutal-sm": "2px 2px 0 0 hsl(var(--primary))",
-      },
-      backgroundImage: {
-        grain:
-          "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.55'/%3E%3C/svg%3E\")",
-      },
       keyframes: {
         "accordion-down": {
           from: { height: "0" },
@@ -80,33 +72,20 @@ const config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        marquee: {
-          "0%": { transform: "translateX(0%)" },
-          "100%": { transform: "translateX(-50%)" },
+        "rise-in": {
+          from: { transform: "translateY(130%)" },
+          to: { transform: "translateY(0)" },
         },
-        grain: {
-          "0%, 100%": { transform: "translate3d(0, 0, 0)" },
-          "10%": { transform: "translate3d(-5%, -8%, 0)" },
-          "20%": { transform: "translate3d(-12%, 5%, 0)" },
-          "30%": { transform: "translate3d(7%, -10%, 0)" },
-          "40%": { transform: "translate3d(-5%, 15%, 0)" },
-          "50%": { transform: "translate3d(-12%, 8%, 0)" },
-          "60%": { transform: "translate3d(12%, 0, 0)" },
-          "70%": { transform: "translate3d(0, 12%, 0)" },
-          "80%": { transform: "translate3d(6%, 4%, 0)" },
-          "90%": { transform: "translate3d(-8%, 10%, 0)" },
-        },
-        blink: {
-          "0%, 50%": { opacity: "1" },
-          "51%, 100%": { opacity: "0" },
+        "fade-in": {
+          from: { opacity: "0", transform: "translateY(12px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        grain: "grain 18s steps(10) infinite",
-        marquee: "marquee 30s linear infinite",
-        blink: "blink 1s steps(1) infinite",
+        "rise-in": "rise-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both",
+        "fade-in": "fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both",
       },
     },
   },

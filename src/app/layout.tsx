@@ -1,23 +1,17 @@
 import Navbar from "@/components/navbar";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { ThemeProvider } from "@/components/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Inter as FontSans, JetBrains_Mono as FontMono } from "next/font/google";
+import { Archivo as FontSans } from "next/font/google";
 
 import "./globals.css";
 
 const fontSans = FontSans({
-  subsets: ["latin"],
+  subsets: ["latin", "vietnamese"],
+  axes: ["wdth"],
   variable: "--font-sans",
-});
-
-const fontMono = FontMono({
-  subsets: ["latin"],
-  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
@@ -30,25 +24,25 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   title: {
-    default: `${DATA.name} | AI-Native Fullstack Developer`,
+    default: `${DATA.name} | ${DATA.role}`,
     template: `%s | ${DATA.name}`,
   },
-  description: `${DATA.name} – Fullstack Developer in Da Nang building web and mobile apps with Next.js, NestJS and React Native.`,
+  description: `${DATA.name} – Software Engineer in Da Nang building landing pages, web applications and SaaS platforms with Next.js, React and NestJS.`,
   keywords: [
     DATA.name,
     "Tran Viet Duc",
     "ductv.dev",
-    "Fullstack Developer Da Nang",
+    "Software Engineer Da Nang",
     "NestJS Developer Vietnam",
     "React Developer Vietnam",
     "Software Engineer Portfolio",
     "Microservices Developer",
-    "AI-Native Developer",
-    "Claude Code Developer",
+    "SaaS Developer Vietnam",
+    "Landing Page Developer Da Nang",
   ],
   openGraph: {
-    title: `${DATA.name} | Fullstack Developer`,
-    description: `Portfolio of ${DATA.name} - a Fullstack Developer specializing in Next.js, NestJS, microservices, and Docker, based in Da Nang.`,
+    title: `${DATA.name} | ${DATA.role}`,
+    description: `Landing pages, web applications and SaaS platforms, engineered end to end by ${DATA.name} in Da Nang.`,
     url: "/",
     siteName: DATA.name,
     locale: "en_US",
@@ -67,7 +61,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${DATA.name} | Fullstack Developer`,
+    title: `${DATA.name} | ${DATA.role}`,
     description: DATA.description,
   },
   verification: {
@@ -87,7 +81,7 @@ export default function RootLayout({
     alternateName: "Tran Viet Duc",
     url: DATA.url,
     image: `${DATA.url}${DATA.avatarUrl}`,
-    jobTitle: "Fullstack Developer",
+    jobTitle: DATA.role,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Da Nang",
@@ -109,30 +103,13 @@ export default function RootLayout({
         className={cn(
           "relative min-h-screen overflow-x-clip bg-background font-sans antialiased",
           fontSans.variable,
-          fontMono.variable,
         )}
       >
-        <ThemeProvider attribute="class" defaultTheme="light">
-          <TooltipProvider delayDuration={0}>
-            <SmoothScrollProvider>
-              <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
-                <FlickeringGrid
-                  className="h-full w-full"
-                  color="hsl(var(--primary))"
-                  squareSize={2}
-                  gridGap={2}
-                  style={{
-                    maskImage: "linear-gradient(to bottom, black, transparent)",
-                    WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-                  }}
-                />
-              </div>
-              <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
-                {children}
-              </div>
-              <Navbar />
-            </SmoothScrollProvider>
-          </TooltipProvider>
+        <ThemeProvider attribute="class" defaultTheme="dark">
+          <SmoothScrollProvider>
+            <Navbar />
+            {children}
+          </SmoothScrollProvider>
         </ThemeProvider>
       </body>
     </html>

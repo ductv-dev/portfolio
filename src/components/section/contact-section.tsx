@@ -1,41 +1,68 @@
-import Link from "next/link";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+"use client";
+
+import { PillField } from "@/components/pill-field";
+import { Reveal } from "@/components/reveal";
 import { DATA } from "@/data/resume";
+import { Check, Copy } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export default function ContactSection() {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(DATA.contact.email);
+      setCopied(true);
+    } catch {
+      // Clipboard blocked: the address is on screen and can be selected
+    }
+  };
+
   return (
-    <div className="border p-10 relative">
-      <div className="absolute -top-4 border bg-primary z-10 px-4 py-1 left-1/2 -translate-x-1/2">
-        <span className="text-primary-foreground text-xs font-mono font-medium uppercase tracking-widest">Contact</span>
+    <section id="contact" className="relative scroll-mt-16 overflow-hidden border-t">
+      <PillField className="[mask-image:linear-gradient(to_bottom,black,rgba(0,0,0,0.15)_45%)] lg:[mask-image:linear-gradient(to_right,rgba(0,0,0,0.12)_35%,black_85%)]" />
+      <div className="relative mx-auto max-w-6xl px-5 py-28 sm:px-8 sm:py-40">
+        <Reveal className="max-w-2xl">
+          <h2 className="text-4xl font-bold tracking-tight sm:text-6xl">
+            Have a product to build?
+          </h2>
+          <p className="mt-5 text-pretty text-lg leading-relaxed text-muted-foreground">
+            Tell me what it should do and who it is for. I&apos;m available for hire, and I&apos;ll
+            reply by email.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a
+              href={DATA.contact.social.Email.url}
+              className="inline-flex h-12 items-center bg-primary px-6 font-semibold text-primary-foreground transition-transform active:scale-95"
+            >
+              {DATA.contact.email}
+            </a>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex h-12 items-center gap-2 border border-input bg-background/70 px-5 font-semibold transition-colors hover:border-primary active:scale-95"
+            >
+              {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+              <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
+            </button>
+            <a
+              href={DATA.contact.social.GitHub.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-12 items-center gap-2 border border-input bg-background/70 px-5 font-semibold transition-colors hover:border-primary active:scale-95"
+            >
+              <DATA.contact.social.GitHub.icon className="size-4" />
+              GitHub
+            </a>
+          </div>
+        </Reveal>
       </div>
-      <div className="absolute inset-0 top-0 left-0 right-0 h-1/2 overflow-hidden">
-        <FlickeringGrid
-          className="h-full w-full"
-          squareSize={2}
-          gridGap={2}
-          color="hsl(var(--primary))"
-          style={{
-            maskImage: "linear-gradient(to bottom, black, transparent)",
-            WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-          }}
-        />
-      </div>
-      <div className="relative flex flex-col items-center gap-4 text-center">
-        <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl text-balance">
-          Let&apos;s build something <span className="text-primary">great</span>
-        </h2>
-        <p className="mx-auto max-w-lg text-muted-foreground text-balance">
-          Want to chat? Send me an email at{" "}
-          <Link
-            href={DATA.contact.social.Email.url}
-            className="text-primary font-medium hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            {DATA.contact.email}
-          </Link>{" "}
-          and I&apos;ll get back to you as soon as possible.
-        </p>
-      </div>
-    </div>
+    </section>
   );
 }
-

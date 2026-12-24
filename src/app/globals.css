@@ -4,65 +4,72 @@
 
 @layer base {
   :root {
-    --background: 36 33% 97%;
-    --foreground: 20 14% 8%;
+    --background: 90 25% 97%;
+    --foreground: 160 28% 7%;
 
-    --card: 36 33% 99%;
-    --card-foreground: 20 14% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 28% 7%;
 
-    --popover: 36 33% 99%;
-    --popover-foreground: 20 14% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 28% 7%;
 
-    --primary: 16 90% 45%;
-    --primary-foreground: 36 33% 98%;
+    --primary: 81 80% 52%;
+    --primary-foreground: 160 28% 7%;
 
-    --secondary: 30 20% 92%;
-    --secondary-foreground: 20 14% 10%;
+    --secondary: 95 20% 91%;
+    --secondary-foreground: 160 28% 7%;
 
-    --muted: 30 20% 92%;
-    --muted-foreground: 20 8% 40%;
+    --muted: 95 20% 91%;
+    --muted-foreground: 155 9% 34%;
 
-    --accent: 16 90% 95%;
-    --accent-foreground: 16 90% 30%;
+    --accent: 82 62% 89%;
+    --accent-foreground: 88 82% 23%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 20 12% 84%;
-    --input: 20 12% 84%;
-    --ring: 16 90% 45%;
+    --border: 110 12% 84%;
+    --input: 110 12% 74%;
+    --ring: 88 82% 27%;
+
+    /* Small slanted bars: background field, diagram packets, bullets */
+    --pill: 142 72% 36%;
+    --pill-lit: 143 64% 22%;
 
     --radius: 0rem;
   }
 
   .dark {
-    --background: 20 10% 6%;
-    --foreground: 36 20% 94%;
+    --background: 160 28% 6%;
+    --foreground: 95 25% 95%;
 
-    --card: 20 10% 8%;
-    --card-foreground: 36 20% 94%;
+    --card: 158 23% 9%;
+    --card-foreground: 95 25% 95%;
 
-    --popover: 20 10% 8%;
-    --popover-foreground: 36 20% 94%;
+    --popover: 158 23% 9%;
+    --popover-foreground: 95 25% 95%;
 
-    --primary: 18 100% 60%;
-    --primary-foreground: 20 14% 6%;
+    --primary: 81 87% 62%;
+    --primary-foreground: 160 28% 7%;
 
-    --secondary: 20 8% 14%;
-    --secondary-foreground: 36 20% 94%;
+    --secondary: 156 17% 15%;
+    --secondary-foreground: 95 25% 95%;
 
-    --muted: 20 8% 14%;
-    --muted-foreground: 30 8% 62%;
+    --muted: 156 17% 15%;
+    --muted-foreground: 130 9% 68%;
 
-    --accent: 18 60% 14%;
-    --accent-foreground: 18 100% 70%;
+    --accent: 100 30% 14%;
+    --accent-foreground: 81 87% 68%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 20 8% 20%;
-    --input: 20 8% 22%;
-    --ring: 18 100% 60%;
+    --border: 156 15% 18%;
+    --input: 156 13% 27%;
+    --ring: 81 87% 62%;
+
+    --pill: 142 71% 45%;
+    --pill-lit: 141 79% 80%;
   }
 }
 
@@ -74,8 +81,15 @@
     @apply bg-background text-foreground;
   }
 
-  .prose a {
-    @apply text-primary underline underline-offset-4;
+  h1,
+  h2,
+  h3 {
+    font-stretch: 112%;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
 
   ::selection {
@@ -113,4 +127,36 @@ html.lenis body {
 
 html[data-magicui-theme-vt="active"]::view-transition-new(root) {
   clip-path: var(--magicui-theme-vt-clip-from);
+}
+
+/* Card highlight that follows the pointer; --mx/--my are set by SpotlightCard */
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    hsl(var(--primary) / 0.12),
+    transparent 70%
+  );
+}
+
+@media (hover: hover) {
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
